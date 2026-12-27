@@ -1,0 +1,15 @@
+Dataset type: tabular
+Model used: ANN (MLPClassifier)
+Task type: classification
+Rows: 569, Features: 30
+Target column: diagnosis
+Accuracy: 0.9561
+Classification report:
+              precision    recall  f1-score   support
+
+           0       0.91      0.98      0.94        42
+           1       0.99      0.94      0.96        72
+
+    accuracy                           0.96       114
+   macro avg       0.95      0.96      0.95       114
+weighted avg       0.96      0.96      0.96       114

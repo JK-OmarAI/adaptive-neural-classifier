@@ -1,0 +1,79 @@
+# CI Project · Choosing a model from the dataset
+
+![CSV files use a multilayer perceptron. Image directories use a convolutional network with one class per subfolder.](docs/overview.png)
+
+This project chooses the model based on the dataset type:
+
+- `ANN` for tabular data in a `CSV` file
+- `CNN` for image datasets organized in class folders
+
+## Dataset formats
+
+### Tabular data
+
+Example CSV:
+
+```csv
+feature1,feature2,feature3,target
+10,20,A,1
+15,25,B,0
+```
+
+If `--target` is not provided, the script uses the last column as the target.
+
+### Image data
+
+Organize images like this:
+
+```text
+dataset/
+  cats/
+    cat1.jpg
+    cat2.jpg
+  dogs/
+    dog1.jpg
+    dog2.jpg
+```
+
+Each folder name is treated as a class label.
+
+## Install
+
+```bash
+pip install -r requirements.txt
+```
+
+## Run
+
+### Train ANN on CSV
+
+```bash
+python train_ci.py --data your_data.csv --target target
+```
+
+### Train CNN on images
+
+```bash
+python train_ci.py --data dataset_folder --epochs 10 --img-size 128 --batch-size 32
+```
+
+## Included example
+
+This project already contains a ready tabular dataset:
+
+`datasets/breast_cancer.csv`
+
+Run it with:
+
+```bash
+python train_ci.py --data datasets/breast_cancer.csv --target diagnosis
+```
+
+The [saved example](results_breast_cancer.txt) records a tabular classification run with 569 rows and 30 features. It reports 0.9561 accuracy on that split. The number applies only to that run. The image path needs a separate labeled dataset and TensorFlow.
+
+## Recommendation
+
+- Use `ANN` for tables with numeric or categorical columns.
+- Use `CNN` for image classification tasks.
+
+For a fast and reliable CI course demo, the included `breast_cancer.csv` dataset is a good choice.

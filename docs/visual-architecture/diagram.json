@@ -1,0 +1,187 @@
+{
+  "title": "Adaptive Neural Classifier",
+  "context": "PYTHON  /  TRAINING SCRIPT",
+  "summary": "The path selects the model family. A missing path or unsupported dataset stops training.",
+  "references": {
+    "1": {
+      "title": "Route",
+      "spans": [
+        {
+          "file": "train_ci.py",
+          "start": 53,
+          "end": 73
+        },
+        {
+          "file": "train_ci.py",
+          "start": 226,
+          "end": 240
+        }
+      ]
+    },
+    "2": {
+      "title": "Table",
+      "spans": [
+        {
+          "file": "train_ci.py",
+          "start": 76,
+          "end": 152
+        }
+      ]
+    },
+    "3": {
+      "title": "Images",
+      "spans": [
+        {
+          "file": "train_ci.py",
+          "start": 154,
+          "end": 223
+        }
+      ]
+    }
+  },
+  "flow": [],
+  "branches": [],
+  "routes": [
+    {
+      "name": "CSV   Class labels",
+      "nodes": [
+        {
+          "icon": "grid",
+          "label": "Table data",
+          "detail": "Read target column",
+          "sources": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "icon": "flow",
+          "label": "MLP classifier",
+          "detail": "Fit training split",
+          "sources": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "icon": "chart",
+          "label": "Test predictions",
+          "detail": "Report accuracy",
+          "sources": [
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "note": "An object target or at most 20 unique numeric values selects classification."
+    },
+    {
+      "name": "CSV   Numeric target",
+      "nodes": [
+        {
+          "icon": "sliders",
+          "label": "Numeric target",
+          "detail": "Over 20 distinct values",
+          "sources": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "icon": "flow",
+          "label": "MLP regressor",
+          "detail": "Fit training split",
+          "sources": [
+            "1",
+            "2"
+          ]
+        },
+        {
+          "icon": "chart",
+          "label": "Test predictions",
+          "detail": "Report error metrics",
+          "sources": [
+            "1",
+            "2"
+          ]
+        }
+      ],
+      "note": "An empty CSV or missing target column raises an error before fitting."
+    },
+    {
+      "name": "Images   Class folders",
+      "nodes": [
+        {
+          "icon": "box",
+          "label": "Image directory",
+          "detail": "Build split datasets",
+          "sources": [
+            "1",
+            "3"
+          ]
+        },
+        {
+          "icon": "grid",
+          "label": "Keras CNN",
+          "detail": "Train on images",
+          "sources": [
+            "1",
+            "3"
+          ]
+        },
+        {
+          "icon": "chart",
+          "label": "Validation",
+          "detail": "Accuracy and losses",
+          "sources": [
+            "1",
+            "3"
+          ]
+        }
+      ],
+      "note": "Missing TensorFlow stops this branch. The CSV routes use scikit-learn."
+    }
+  ],
+  "architecture": [],
+  "social": {
+    "icon": "flow",
+    "title": [
+      "One script,",
+      "two data formats."
+    ],
+    "items": [
+      {
+        "icon": "grid",
+        "label": "Check the dataset",
+        "detail": "Separate tables from image folders.",
+        "sources": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "icon": "sliders",
+        "label": "Choose the model",
+        "detail": "Use an MLP for tables or a CNN for images.",
+        "sources": [
+          "1",
+          "2",
+          "3"
+        ]
+      },
+      {
+        "icon": "chart",
+        "label": "Read the metrics",
+        "detail": "Review results for the selected task.",
+        "sources": [
+          "1",
+          "2",
+          "3"
+        ]
+      }
+    ]
+  },
+  "revision": "4fe52b19e3ae434b1e05541ccccd885d4c43f516",
+  "visibility": "Public"
+}
